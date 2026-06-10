@@ -1,0 +1,58 @@
+services:
+  app:
+    container_name: app
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      ALUNO: "Marco Leone Merini"
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: so_db
+      DB_USER: appuser
+      DB_PASSWORD: app_password
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - so_network
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  mysql:
+    container_name: mysql
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: so_db
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: app_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - so_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  so_network:
+    name: so_network
+    driver: bridge
+
+volumes:
+  mysql_data:
+    name: mysql_data

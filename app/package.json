@@ -1,0 +1,22 @@
+{
+  "name": "trabalho-n3-so-docker",
+  "version": "1.0.0",
+  "description": "Aplicacao Node.js com Express e MySQL para atividade de Sistemas Operacionais com Docker.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mysql",
+    "docker",
+    "sistemas-operacionais"
+  ],
+  "author": "Marco Leone Merini",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.3",
+    "mysql2": "^3.9.2"
+  }
+}
